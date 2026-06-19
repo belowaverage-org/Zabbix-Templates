@@ -1,0 +1,359 @@
+{
+  "zabbix_export": {
+    "version": "7.4",
+    "template_groups": [
+      {
+        "uuid": "5b179fb589fa49ddae414d5c5bbd3dc6",
+        "name": "BA/ZBA"
+      }
+    ],
+    "templates": [
+      {
+        "uuid": "45129b86166c41279299973e0d45c445",
+        "template": "BA - ZBA - Linux",
+        "name": "BA - ZBA - Linux",
+        "groups": [
+          {
+            "name": "BA/ZBA"
+          }
+        ],
+        "items": [
+          {
+            "uuid": "8278f7c388d143d4bcccfb4f41e39dda",
+            "name": "Linux Process Discovery",
+            "type": "ZABBIX_ACTIVE",
+            "key": "proc.get",
+            "delay": "15s",
+            "history": "0",
+            "value_type": "TEXT",
+            "tags": [
+              {
+                "tag": "Item Type",
+                "value": "Discovery"
+              }
+            ]
+          }
+        ],
+        "discovery_rules": [
+          {
+            "uuid": "bc3bcd9cebe0400a918f6170eed5788f",
+            "name": "Linux Process Discovery",
+            "type": "DEPENDENT",
+            "key": "linux.process.discovery",
+            "filter": {
+              "evaltype": "AND",
+              "conditions": [
+                {
+                  "macro": "{#MEM}",
+                  "value": "^[0-9]*$"
+                },
+                {
+                  "macro": "{#NAME}",
+                  "value": "{$LIN_PROCESSES}"
+                },
+                {
+                  "macro": "{#NAME}",
+                  "value": "{$LIN_PROCESSES_IGNORE}",
+                  "operator": "NOT_MATCHES_REGEX"
+                }
+              ]
+            },
+            "enabled_lifetime_type": "DISABLE_NEVER",
+            "item_prototypes": [
+              {
+                "uuid": "b86b36b85c4f492896946ba000ab42c6",
+                "name": "Process ({#PID}: {#NAME}) CPU System Usage",
+                "type": "DEPENDENT",
+                "key": "linux.process.cpu.system[{#PID}, {#NAME}]",
+                "history": "7d",
+                "value_type": "FLOAT",
+                "units": "%",
+                "description": "This item reports CPU usage for this specific process. CPU cores are not taken into account, so 100% usage would be one core's worth of CPU usage, and 200% would be two cores, so on and so forth.\n\nThis item specifically measures kernel usage.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].cputime_system.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND"
+                  },
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "100"
+                    ]
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Usage"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              },
+              {
+                "uuid": "fcfaa815c2264aac94c0392fca0863b6",
+                "name": "Process ({#PID}: {#NAME}) CPU Usage",
+                "type": "CALCULATED",
+                "key": "linux.process.cpu.total[{#PID}, {#NAME}]",
+                "delay": "15s",
+                "history": "7d",
+                "value_type": "FLOAT",
+                "units": "%",
+                "params": "last(//linux.process.cpu.system[{#PID}, {#NAME}])+last(//linux.process.cpu.user[{#PID}, {#NAME}])",
+                "description": "This item reports CPU usage for this specific process. CPU cores are not taken into account, so 100% usage would be one core's worth of CPU usage, and 200% would be two cores, so on and so forth.\n\nThis item specifically measures total usage.",
+                "preprocessing": [
+                  {
+                    "type": "CHECK_NOT_SUPPORTED",
+                    "parameters": [
+                      "-1"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Usage"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ],
+                "trigger_prototypes": [
+                  {
+                    "uuid": "6b15688a9499468bbbd185cfc2cd1939",
+                    "expression": "avg(/BA - ZBA - Linux/linux.process.cpu.total[{#PID}, {#NAME}],{$PROCESS_CPU_USAGE_WARN_TIME})>={$PROCESS_CPU_USAGE_WARN} and count(/BA - ZBA - Linux/linux.process.cpu.total[{#PID}, {#NAME}],{$PROCESS_CPU_USAGE_WARN_TIME}:now-{$PROCESS_CPU_USAGE_WARN_TIME})>0 and nodata(/BA - ZBA - Linux/linux.process.cpu.total[{#PID}, {#NAME}],1m)=0",
+                    "name": "Process ({#PID}: {#NAME}) CPU Usage > {$PROCESS_CPU_USAGE_WARN}% for {$PROCESS_CPU_USAGE_WARN_TIME}",
+                    "priority": "AVERAGE",
+                    "description": "This process is using more than {$PROCESS_CPU_USAGE_WARN}% CPU usage.\n\nThis metric is not CPU core aware. This means 100% usage equates to 100% of the CPU time spent on a single core. 200% would be 100% of two CPU cores, so on and so forth.\n\nThis alert indicates that a single thread on this process is either really busy or hung in a spin-wait loop.\n\nPlease check that this process isn't stuck in a loop, and if it is, please re-start the process.",
+                    "manual_close": "YES",
+                    "tags": [
+                      {
+                        "tag": "Trigger Type",
+                        "value": "Threshold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "ea497043f598438a8101fa65f48ab08b",
+                "name": "Process ({#PID}: {#NAME}) CPU User Usage",
+                "type": "DEPENDENT",
+                "key": "linux.process.cpu.user[{#PID}, {#NAME}]",
+                "history": "7d",
+                "value_type": "FLOAT",
+                "units": "%",
+                "description": "This item reports CPU usage for this specific process. CPU cores are not taken into account, so 100% usage would be one core's worth of CPU usage, and 200% would be two cores, so on and so forth.\n\nThis item specifically measures userland usage.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].cputime_user.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND"
+                  },
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "100"
+                    ]
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Usage"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              },
+              {
+                "uuid": "0743f7c5379c4d09a4c6bc98373923ee",
+                "name": "Process ({#PID}: {#NAME}) Memory Size",
+                "type": "DEPENDENT",
+                "key": "linux.process.memory[{#PID}, {#NAME}]",
+                "history": "7d",
+                "units": "B",
+                "description": "This item measures how much memory is allocated to this process in bytes.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].rss.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Size"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              },
+              {
+                "uuid": "c1f39ec350d642fb92115af4d667d3ab",
+                "name": "Process ({#PID}: {#NAME}) Page Faults",
+                "type": "DEPENDENT",
+                "key": "linux.process.pagefaults[{#PID}, {#NAME}]",
+                "history": "7d",
+                "units": "pfps",
+                "description": "This item measures how many page faults occur per second on this process.\n\nPage faults are events where the process attempts to do work in memory, but the operating system has to interrupt to load those pages into memory first.\n\nThis can indicate heavy memory pressure like file swapping.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].page_faults.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND"
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Count"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              },
+              {
+                "uuid": "d950aca736cd4b4f9143a54d45b941dc",
+                "name": "Process ({#PID}: {#NAME}) Threads",
+                "type": "DEPENDENT",
+                "key": "linux.process.threads[{#PID}, {#NAME}]",
+                "history": "7d",
+                "description": "This item measures how many threads the process has open.\n\nThreads are subdivided processes that can be run asyncrounously on seperate CPU cores.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].threads.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Count"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "proc.get"
+            },
+            "lld_macro_paths": [
+              {
+                "lld_macro": "{#MEM}",
+                "path": "$.rss"
+              },
+              {
+                "lld_macro": "{#NAME}",
+                "path": "$.name"
+              },
+              {
+                "lld_macro": "{#PID}",
+                "path": "$.pid"
+              },
+              {
+                "lld_macro": "{#USER}",
+                "path": "$.user"
+              }
+            ]
+          }
+        ],
+        "tags": [
+          {
+            "tag": "Agent",
+            "value": "ZBA"
+          },
+          {
+            "tag": "Template Type",
+            "value": "Active"
+          }
+        ],
+        "wizard_ready": "NO",
+        "vendor": {
+          "name": "below average",
+          "version": "2026.06.19.03"
+        }
+      }
+    ]
+  }
+}

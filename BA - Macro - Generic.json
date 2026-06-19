@@ -90,6 +90,16 @@
             "description": "Percentage to trigger a memory usage alert."
           },
           {
+            "macro": "{$PROCESS_CPU_USAGE_WARN}",
+            "value": "90",
+            "description": "Warn if a specific process is using more than this amount in percent."
+          },
+          {
+            "macro": "{$PROCESS_CPU_USAGE_WARN_TIME}",
+            "value": "15m",
+            "description": "Warn if a specific process is above the warn threashold for this amount of time."
+          },
+          {
             "macro": "{$REBOOT_WARN_DURATION}",
             "value": "10m",
             "description": "Keep alert open for this amount of time after a reboot."
@@ -117,8 +127,8 @@
         ],
         "wizard_ready": "NO",
         "vendor": {
-          "version": "2026.06.18.02",
-          "name": "below average"
+          "name": "below average",
+          "version": "2026.06.19.03"
         }
       }
     ]

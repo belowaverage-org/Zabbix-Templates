@@ -860,8 +860,8 @@
         ],
         "wizard_ready": "NO",
         "vendor": {
-          "version": "2026.06.18.02",
-          "name": "below average"
+          "name": "below average",
+          "version": "2026.06.19.03"
         }
       }
     ],

@@ -1,0 +1,46 @@
+{
+  "zabbix_export": {
+    "version": "7.4",
+    "template_groups": [
+      {
+        "uuid": "ca9da747aeb34dbcbaacd78655243f3e",
+        "name": "BA/Macros"
+      }
+    ],
+    "templates": [
+      {
+        "uuid": "43f7266a3599406bb82404cc59773eeb",
+        "template": "BA - Macro - Linux",
+        "name": "BA - Macro - Linux",
+        "groups": [
+          {
+            "name": "BA/Macros"
+          }
+        ],
+        "tags": [
+          {
+            "tag": "Template Type",
+            "value": "Macro"
+          }
+        ],
+        "macros": [
+          {
+            "macro": "{$LIN_PROCESSES}",
+            "value": "^(.*)$",
+            "description": "Windows Processes to Poll (Regex)"
+          },
+          {
+            "macro": "{$LIN_PROCESSES_IGNORE}",
+            "value": "^(sleep|fping|sh)$",
+            "description": "Windows Processes to Ignore (Regex)"
+          }
+        ],
+        "wizard_ready": "NO",
+        "vendor": {
+          "name": "below average",
+          "version": "2026.06.19.03"
+        }
+      }
+    ]
+  }
+}

@@ -162,20 +162,181 @@
             "name": "Windows Process Discovery",
             "type": "DEPENDENT",
             "key": "windows.process.discovery",
+            "filter": {
+              "evaltype": "AND",
+              "conditions": [
+                {
+                  "macro": "{#NAME}",
+                  "value": "{$WIN_PROCESSES}"
+                },
+                {
+                  "macro": "{#NAME}",
+                  "value": "{$WIN_PROCESSES_IGNORE}",
+                  "operator": "NOT_MATCHES_REGEX"
+                }
+              ]
+            },
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
+              {
+                "uuid": "2d2e0328914943799f56bff488299d16",
+                "name": "Process ({#PID}: {#NAME}) CPU System Usage",
+                "type": "DEPENDENT",
+                "key": "windows.process.cpu.system[{#PID}, {#NAME}]",
+                "history": "7d",
+                "value_type": "FLOAT",
+                "units": "%",
+                "description": "This item reports CPU usage for this specific process. CPU cores are not taken into account, so 100% usage would be one core's worth of CPU usage, and 200% would be two cores, so on and so forth.\n\nThis item specifically measures kernel usage.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].cputime_system.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND"
+                  },
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "100"
+                    ]
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Usage"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              },
+              {
+                "uuid": "81d743a112e9420e9c8829d4af84dbc7",
+                "name": "Process ({#PID}: {#NAME}) CPU Usage",
+                "type": "CALCULATED",
+                "key": "windows.process.cpu.total[{#PID}, {#NAME}]",
+                "delay": "15s",
+                "history": "7d",
+                "value_type": "FLOAT",
+                "units": "%",
+                "params": "last(//windows.process.cpu.system[{#PID}, {#NAME}])+last(//windows.process.cpu.user[{#PID}, {#NAME}])",
+                "description": "This item reports CPU usage for this specific process. CPU cores are not taken into account, so 100% usage would be one core's worth of CPU usage, and 200% would be two cores, so on and so forth.\n\nThis item specifically measures total usage.",
+                "preprocessing": [
+                  {
+                    "type": "CHECK_NOT_SUPPORTED",
+                    "parameters": [
+                      "-1"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Usage"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ],
+                "trigger_prototypes": [
+                  {
+                    "uuid": "4d4dccf449d446a881296499024f5e5e",
+                    "expression": "avg(/BA - ZBA - Windows/windows.process.cpu.total[{#PID}, {#NAME}],{$PROCESS_CPU_USAGE_WARN_TIME})>={$PROCESS_CPU_USAGE_WARN} and count(/BA - ZBA - Windows/windows.process.cpu.total[{#PID}, {#NAME}],{$PROCESS_CPU_USAGE_WARN_TIME}:now-{$PROCESS_CPU_USAGE_WARN_TIME})>0 and nodata(/BA - ZBA - Windows/windows.process.cpu.total[{#PID}, {#NAME}],1m)=0",
+                    "name": "Process ({#PID}: {#NAME}) CPU Usage > {$PROCESS_CPU_USAGE_WARN}% for {$PROCESS_CPU_USAGE_WARN_TIME}",
+                    "priority": "AVERAGE",
+                    "description": "This process is using more than {$PROCESS_CPU_USAGE_WARN}% CPU usage.\n\nThis metric is not CPU core aware. This means 100% usage equates to 100% of the CPU time spent on a single core. 200% would be 100% of two CPU cores, so on and so forth.\n\nThis alert indicates that a single thread on this process is either really busy or hung in a spin-wait loop.\n\nPlease check that this process isn't stuck in a loop, and if it is, please re-start the process.",
+                    "manual_close": "YES",
+                    "tags": [
+                      {
+                        "tag": "Trigger Type",
+                        "value": "Threshold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "d792bc8cd2a54b3a8850d0a90a443272",
+                "name": "Process ({#PID}: {#NAME}) CPU User Usage",
+                "type": "DEPENDENT",
+                "key": "windows.process.cpu.user[{#PID}, {#NAME}]",
+                "history": "7d",
+                "value_type": "FLOAT",
+                "units": "%",
+                "description": "This item reports CPU usage for this specific process. CPU cores are not taken into account, so 100% usage would be one core's worth of CPU usage, and 200% would be two cores, so on and so forth.\n\nThis item specifically measures userland usage.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].cputime_user.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND"
+                  },
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "100"
+                    ]
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Usage"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              },
               {
                 "uuid": "d2dd950e406a43398b4ce2ce3044b427",
                 "name": "Process ({#PID}: {#NAME}) Handles",
                 "type": "DEPENDENT",
                 "key": "windows.process.handles[{#PID}, {#NAME}]",
                 "history": "7d",
+                "description": "This item measures how many handles are open by this process.\n\nHandles are lockable items like network sockets, open files, open registry items, and mutex / semaphores.",
                 "preprocessing": [
                   {
                     "type": "JSONPATH",
                     "parameters": [
                       "$[?(@.pid == '{#PID}')].handles.first()"
-                    ]
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
                   }
                 ],
                 "master_item": {
@@ -189,6 +350,10 @@
                   {
                     "tag": "Process",
                     "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
                   }
                 ]
               },
@@ -199,12 +364,15 @@
                 "key": "windows.process.memory[{#PID}, {#NAME}]",
                 "history": "7d",
                 "units": "B",
+                "description": "This item measures how much memory is allocated to this process in bytes.",
                 "preprocessing": [
                   {
                     "type": "JSONPATH",
                     "parameters": [
                       "$[?(@.pid == '{#PID}')].vmsize.first()"
-                    ]
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
                   },
                   {
                     "type": "MULTIPLIER",
@@ -224,21 +392,32 @@
                   {
                     "tag": "Process",
                     "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
                   }
                 ]
               },
               {
-                "uuid": "b33bf82d1a654f80ae6bfe578747321d",
-                "name": "Process ({#PID}: {#NAME}) Threads",
+                "uuid": "ef781f38671a45c09298752945fa9b1b",
+                "name": "Process ({#PID}: {#NAME}) Page Faults",
                 "type": "DEPENDENT",
-                "key": "windows.process.threads[{#PID}, {#NAME}]",
+                "key": "windows.process.pagefaults[{#PID}, {#NAME}]",
                 "history": "7d",
+                "units": "pfps",
+                "description": "This item measures how many page faults occur per second on this process.\n\nPage faults are events where the process attempts to do work in memory, but the operating system has to interrupt to load those pages into memory first.\n\nThis can indicate heavy memory pressure like file swapping.",
                 "preprocessing": [
                   {
                     "type": "JSONPATH",
                     "parameters": [
-                      "$[?(@.pid == '{#PID}')].threads.first()"
-                    ]
+                      "$[?(@.pid == '{#PID}')].page_faults.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND"
                   }
                 ],
                 "master_item": {
@@ -252,6 +431,45 @@
                   {
                     "tag": "Process",
                     "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
+                  }
+                ]
+              },
+              {
+                "uuid": "b33bf82d1a654f80ae6bfe578747321d",
+                "name": "Process ({#PID}: {#NAME}) Threads",
+                "type": "DEPENDENT",
+                "key": "windows.process.threads[{#PID}, {#NAME}]",
+                "history": "7d",
+                "description": "This item measures how many threads the process has open.\n\nThreads are subdivided processes that can be run asyncrounously on seperate CPU cores.",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$[?(@.pid == '{#PID}')].threads.first()"
+                    ],
+                    "error_handler": "CUSTOM_ERROR",
+                    "error_handler_params": "Process not running."
+                  }
+                ],
+                "master_item": {
+                  "key": "proc.get"
+                },
+                "tags": [
+                  {
+                    "tag": "Item Type",
+                    "value": "Count"
+                  },
+                  {
+                    "tag": "Process",
+                    "value": "{#NAME}"
+                  },
+                  {
+                    "tag": "User",
+                    "value": "{#USER}"
                   }
                 ]
               }
@@ -727,8 +945,8 @@
         ],
         "wizard_ready": "NO",
         "vendor": {
-          "version": "2026.06.18.02",
-          "name": "below average"
+          "name": "below average",
+          "version": "2026.06.19.03"
         }
       }
     ]

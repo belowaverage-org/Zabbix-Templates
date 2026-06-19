@@ -25,6 +25,16 @@
         ],
         "macros": [
           {
+            "macro": "{$WIN_PROCESSES}",
+            "value": "^(.*)$",
+            "description": "Windows Processes to Poll (Regex)"
+          },
+          {
+            "macro": "{$WIN_PROCESSES_IGNORE}",
+            "value": "^(AggregatorHost|svchost|conhost|csrss|dllhost|dwm|fontdrvhost|LogonUI|rundll32|SearchIndexer|services|spoolsv|sshd|VGAuthService|vm3dservice|vmtoolsd|wininit|WmiPrvSE|WUDFHost|winlogon|MicrosoftEdgeUpdate)\\.exe$",
+            "description": "Windows Processes to Ignore (Regex)"
+          },
+          {
             "macro": "{$WIN_SERVICES}",
             "value": "^(Microsoft Azure AD Sync|DHCP Server|DNS Client|File Server Resource Manager|Group Policy Client|Microsoft Defender Antivirus Service|Netlogon|Network Policy Server|Print Spooler|Server|Task Scheduler|Windows Defender Firewall|Windows Event Log|Windows Management Instrumentation|Windows Time|World Wide Web Publishing Service|DNS Server|Active Directory Certificate Services|DFS (Namespace|Replication)|Kerberos Key Distribution Center|Active Directory Domain Services|Remote Desktop Services|SQL Server \\(.*\\)|SQL Server Reporting Services|Microsoft Exchange (Active Directory Topology|Mailbox Transport Delivery|Frontend Transport|Information Store|Service Host|Transport)|Veeam.*|Milestone.*|MySQL|Jellyfin Server)$",
             "description": "Windows Services to Poll (Regex)"
@@ -37,8 +47,8 @@
         ],
         "wizard_ready": "NO",
         "vendor": {
-          "version": "2026.06.18.02",
-          "name": "below average"
+          "name": "below average",
+          "version": "2026.06.19.03"
         }
       }
     ]
