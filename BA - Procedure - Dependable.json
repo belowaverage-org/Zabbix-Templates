@@ -1,6 +1,6 @@
 {
   "zabbix_export": {
-    "version": "7.4",
+    "version": "8.0",
     "template_groups": [
       {
         "uuid": "d323af8072864defab6d6e380742fb4d",
@@ -65,7 +65,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.06.19.03"
+          "version": "2026.07.02.05"
         }
       }
     ]

@@ -1,6 +1,6 @@
 {
   "zabbix_export": {
-    "version": "7.4",
+    "version": "8.0",
     "template_groups": [
       {
         "uuid": "5b179fb589fa49ddae414d5c5bbd3dc6",
@@ -58,7 +58,7 @@
                 }
               ]
             },
-            "enabled_lifetime_type": "DISABLE_NEVER",
+            "lifetime_type": "DELETE_IMMEDIATELY",
             "item_prototypes": [
               {
                 "uuid": "b86b36b85c4f492896946ba000ab42c6",
@@ -351,7 +351,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.06.19.03"
+          "version": "2026.07.02.05"
         }
       }
     ]
