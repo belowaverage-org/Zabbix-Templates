@@ -780,6 +780,7 @@
           {
             "uuid": "db86ebd68489487fb4664c66286c8d93",
             "name": "💡 iLO",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -1132,7 +1133,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ]

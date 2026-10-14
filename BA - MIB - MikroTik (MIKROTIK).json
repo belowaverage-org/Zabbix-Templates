@@ -315,6 +315,7 @@
           {
             "uuid": "64178c330b0846e59eebe2be6abb18be",
             "name": "🔀 RouterOS",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -458,7 +459,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],

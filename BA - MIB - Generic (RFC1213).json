@@ -273,6 +273,7 @@
           {
             "uuid": "55e89b077abe45588368e83c98c963f1",
             "name": "📖 SNMP",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -400,7 +401,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ]

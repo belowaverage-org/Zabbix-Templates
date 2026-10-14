@@ -674,6 +674,7 @@
           {
             "uuid": "230ad7e9ab814c76a271c4d937cb0e4f",
             "name": "🔎 Host Resources",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -861,7 +862,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],

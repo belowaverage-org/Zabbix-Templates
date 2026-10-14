@@ -236,6 +236,7 @@
           {
             "uuid": "090b575c82c24738bb3326672240eae0",
             "name": "🔋 UPS",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -428,7 +429,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],

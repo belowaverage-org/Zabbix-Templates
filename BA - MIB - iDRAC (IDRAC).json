@@ -576,6 +576,7 @@
           {
             "uuid": "d2d9f956b6ab4cfb909ef6e57e601c2d",
             "name": "iDRAC",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -827,7 +828,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ]

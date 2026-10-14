@@ -580,6 +580,7 @@
           {
             "uuid": "2f16e314fa6b47dbb8cc822b97a0b9c2",
             "name": "📱 Windows Services",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -668,6 +669,7 @@
           {
             "uuid": "b199f5c5b45f40c3986d424cafa84d37",
             "name": "🪵 Windows Event Log",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -946,7 +948,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ]

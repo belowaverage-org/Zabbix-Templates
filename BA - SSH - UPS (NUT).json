@@ -257,6 +257,7 @@
           {
             "uuid": "a867be58c5ef404ebfe3baf24c32b9fd",
             "name": "🔋 NUT",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -425,7 +426,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ]

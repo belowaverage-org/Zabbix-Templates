@@ -1036,6 +1036,7 @@
           {
             "uuid": "2c3b91a6abc741e88dcd9d0893b8adf3",
             "name": "📈 Zabbix Statistics",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -1309,7 +1310,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],

@@ -828,6 +828,7 @@
           {
             "uuid": "96a6281665c94a4aa4e3c5041fc37269",
             "name": "📈 Resources",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -1317,7 +1318,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],

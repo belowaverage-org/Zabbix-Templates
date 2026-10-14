@@ -382,6 +382,7 @@
           {
             "uuid": "520e80c0f687421cb23e6c0f3df2ed13",
             "name": "Avigilon",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -680,7 +681,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ]

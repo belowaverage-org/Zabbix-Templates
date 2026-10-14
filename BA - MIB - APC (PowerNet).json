@@ -361,6 +361,7 @@
           {
             "uuid": "05593197f4914bfcb57afafcfbeb88fd",
             "name": "APC",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -582,7 +583,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],

@@ -288,6 +288,7 @@
           {
             "uuid": "19ad995e75ec482a8ee86ca1b3a66a18",
             "name": "🕑 Center Click NTP",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -447,7 +448,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],

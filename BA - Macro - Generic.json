@@ -106,7 +106,7 @@
           },
           {
             "macro": "{$SOFTWARE_VERSION_STRINGS}",
-            "value": "^(7\\.21\\.4|(YA|WC)\\.16\\.11\\.0020)$",
+            "value": "^(7\\.26beta1|(YA|WC)\\.16\\.11\\.0020)$",
             "description": "A REGEX list of software strings. Trigger an alert if the software versions do not match this value."
           },
           {
@@ -128,7 +128,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ]

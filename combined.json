@@ -217,6 +217,7 @@
           {
             "uuid": "fd7f3696289d4db0a96b6e8a9b22bd76",
             "name": "⏱️ ICMP",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -384,7 +385,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -655,7 +656,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -938,6 +939,7 @@
           {
             "uuid": "19ad995e75ec482a8ee86ca1b3a66a18",
             "name": "🕑 Center Click NTP",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -1097,7 +1099,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -1189,7 +1191,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -1385,7 +1387,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -1699,7 +1701,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -2730,6 +2732,7 @@
           {
             "uuid": "2c3b91a6abc741e88dcd9d0893b8adf3",
             "name": "📈 Zabbix Statistics",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -3003,7 +3006,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -3104,7 +3107,7 @@
           },
           {
             "macro": "{$SOFTWARE_VERSION_STRINGS}",
-            "value": "^(7\\.21\\.4|(YA|WC)\\.16\\.11\\.0020)$",
+            "value": "^(7\\.26beta1|(YA|WC)\\.16\\.11\\.0020)$",
             "description": "A REGEX list of software strings. Trigger an alert if the software versions do not match this value."
           },
           {
@@ -3126,7 +3129,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -3204,7 +3207,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -3237,7 +3240,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -3280,7 +3283,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -3636,6 +3639,7 @@
           {
             "uuid": "05593197f4914bfcb57afafcfbeb88fd",
             "name": "APC",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -3857,7 +3861,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -4383,6 +4387,7 @@
           {
             "uuid": "5a74a2692f494cf1ae093a9fc4141824",
             "name": "🌴 Aruba",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -4662,7 +4667,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -4954,6 +4959,7 @@
           {
             "uuid": "0b0ad3476602407c83ddac095017661d",
             "name": "APC",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -5175,7 +5181,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -5766,7 +5772,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -6034,6 +6040,7 @@
           {
             "uuid": "55e89b077abe45588368e83c98c963f1",
             "name": "📖 SNMP",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -6161,7 +6168,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -6830,6 +6837,7 @@
           {
             "uuid": "230ad7e9ab814c76a271c4d937cb0e4f",
             "name": "🔎 Host Resources",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -7017,7 +7025,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -7588,6 +7596,7 @@
           {
             "uuid": "d2d9f956b6ab4cfb909ef6e57e601c2d",
             "name": "iDRAC",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -7839,7 +7848,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -8614,6 +8623,7 @@
           {
             "uuid": "db86ebd68489487fb4664c66286c8d93",
             "name": "💡 iLO",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -8966,7 +8976,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -9809,6 +9819,7 @@
           {
             "uuid": "9f66f49a16914a42b4731103a16d816f",
             "name": "🌐 Interfaces",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -9885,7 +9896,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -10005,7 +10016,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -10212,7 +10223,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -10531,7 +10542,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -10701,7 +10712,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -10782,7 +10793,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -10928,7 +10939,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -11074,7 +11085,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -11384,6 +11395,7 @@
           {
             "uuid": "64178c330b0846e59eebe2be6abb18be",
             "name": "🔀 RouterOS",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -11527,7 +11539,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -12130,7 +12142,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -12361,6 +12373,7 @@
           {
             "uuid": "090b575c82c24738bb3326672240eae0",
             "name": "🔋 UPS",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -12553,7 +12566,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -12889,7 +12902,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -13034,6 +13047,7 @@
           {
             "uuid": "e4ec2731c79441a999eb38f3351d62d8",
             "name": "⚙️ Windows Services",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -13136,7 +13150,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -13513,6 +13527,7 @@
           {
             "uuid": "520e80c0f687421cb23e6c0f3df2ed13",
             "name": "Avigilon",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -13811,7 +13826,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -13871,7 +13886,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -13958,7 +13973,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14000,7 +14015,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14066,7 +14081,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14141,7 +14156,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14180,7 +14195,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14219,7 +14234,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14267,7 +14282,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14318,7 +14333,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14381,7 +14396,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14423,7 +14438,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14465,7 +14480,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14900,7 +14915,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -14951,7 +14966,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15002,7 +15017,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15071,7 +15086,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15119,7 +15134,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15173,7 +15188,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15221,7 +15236,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15266,7 +15281,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15308,7 +15323,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15362,7 +15377,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15419,7 +15434,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15467,7 +15482,7 @@
         "wizard_ready": "YES",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15549,7 +15564,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15633,7 +15648,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15687,7 +15702,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -15939,6 +15954,7 @@
           {
             "uuid": "a867be58c5ef404ebfe3baf24c32b9fd",
             "name": "🔋 NUT",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -16107,7 +16123,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -16453,7 +16469,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -17276,6 +17292,7 @@
           {
             "uuid": "96a6281665c94a4aa4e3c5041fc37269",
             "name": "📈 Resources",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -17765,7 +17782,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       },
       {
@@ -18340,6 +18357,7 @@
           {
             "uuid": "2f16e314fa6b47dbb8cc822b97a0b9c2",
             "name": "📱 Windows Services",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -18428,6 +18446,7 @@
           {
             "uuid": "b199f5c5b45f40c3986d424cafa84d37",
             "name": "🪵 Windows Event Log",
+            "auto_start": "YES",
             "pages": [
               {
                 "widgets": [
@@ -18706,7 +18725,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.07.02.05"
+          "version": "2026.10.14.04"
         }
       }
     ],
