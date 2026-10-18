@@ -593,7 +593,7 @@
                       {
                         "type": "STRING",
                         "name": "items.0",
-                        "value": "*Service*"
+                        "value": "Windows Service (*) Status"
                       },
                       {
                         "type": "STRING",
@@ -948,7 +948,7 @@
         "wizard_ready": "NO",
         "vendor": {
           "name": "below average",
-          "version": "2026.10.14.04"
+          "version": "2026.10.18.08"
         }
       }
     ]
