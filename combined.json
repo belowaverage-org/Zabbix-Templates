@@ -3568,16 +3568,23 @@
                 ]
               }
             ]
+          },
+          {
+            "uuid": "69a86bef11d257f2b20f09fe86355fc6",
+            "name": "Battery Packs Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.318.1.1.1.2.3.10.2.1.10]",
+            "key": "snmp.apc.battery.discovery.walk",
+            "delay": "3600s",
+            "value_type": "TEXT"
           }
         ],
         "discovery_rules": [
           {
             "uuid": "f42c8b0552674b92813e17b07d391dc7",
             "name": "Battery Packs Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#CARTSTATUS}, .1.3.6.1.4.1.318.1.1.1.2.3.10.2.1.10]",
+            "type": "DEPENDENT",
             "key": "snmp.apc.battery.discovery",
-            "delay": "12h",
             "filter": {
               "conditions": [
                 {
@@ -3593,10 +3600,8 @@
               {
                 "uuid": "9b5e9a80135d4b4bbb863731ac7fb21f",
                 "name": "Battery ({#SNMPINDEX}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.318.1.1.1.2.3.10.2.1.10.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.apc.battery.status[{#SNMPINDEX}]",
-                "delay": "1h",
                 "history": "30d",
                 "value_type": "CHAR",
                 "description": "The battery cartridge status.\n\nbit 0 Disconnected\nbit 1 Overvoltage\nbit 2 NeedsReplacement\nbit 3 OvertemperatureCritical\nbit 4 Charger\nbit 5 TemperatureSensor\nbit 6 BusSoftStart\nbit 7 OvertemperatureWarning\nbit 8 GeneralError\nbit 9 Communication\nbit 10 DisconnectedFrame\nbit 11 FirmwareMismatch",
@@ -3620,6 +3625,31 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.apc.battery.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.318.1.1.1.2.3.10.2.1.10.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.apc.battery.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#CARTSTATUS}",
+                  ".1.3.6.1.4.1.318.1.1.1.2.3.10.2.1.10",
+                  "0"
                 ]
               }
             ]
@@ -4205,26 +4235,40 @@
                 ]
               }
             ]
+          },
+          {
+            "uuid": "8fd0bd00a17551d99ce3b3b2f5726934",
+            "name": "Aruba Fan Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.11.2.14.11.5.1.54.2.1.1.4]",
+            "key": "aruba.fan.discovery.walk",
+            "delay": "3600s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "9fcc34f2a6ee5dbba9c3b533370f632e",
+            "name": "Aruba PSU Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.2,.1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.4]",
+            "key": "aruba.psu.discovery.walk",
+            "delay": "1800s",
+            "value_type": "TEXT"
           }
         ],
         "discovery_rules": [
           {
             "uuid": "02c13eb8b1d14ff4bbf1687ac279c71b",
             "name": "Aruba Fan Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#STATE}, .1.3.6.1.4.1.11.2.14.11.5.1.54.2.1.1.4]",
+            "type": "DEPENDENT",
             "key": "aruba.fan.discovery",
-            "delay": "1h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "c1fd1186bed24c198b26b8d2cb0266b9",
                 "name": "Aruba Fan ({#SNMPINDEX}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.11.2.14.11.5.1.54.2.1.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "aruba.fan.status[{#SNMPINDEX}]",
-                "delay": "1h",
                 "history": "7d",
                 "valuemap": {
                   "name": "Fan Status"
@@ -4253,6 +4297,31 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "aruba.fan.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.11.2.14.11.5.1.54.2.1.1.4.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "aruba.fan.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#STATE}",
+                  ".1.3.6.1.4.1.11.2.14.11.5.1.54.2.1.1.4",
+                  "0"
                 ]
               }
             ]
@@ -4260,20 +4329,16 @@
           {
             "uuid": "ebf3d7bbf6bc407493285c95101d29fb",
             "name": "Aruba PSU Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#STATUS}, .1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.2, {#TEMP}, .1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.4]",
+            "type": "DEPENDENT",
             "key": "aruba.psu.discovery",
-            "delay": "1h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "e5c62e89d091416d8f513ad15b5a4458",
                 "name": "Aruba PSU ({#SNMPINDEX}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.2.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "aruba.psu.status[{#SNMPINDEX}]",
-                "delay": "1h",
                 "history": "7d",
                 "valuemap": {
                   "name": "PSU Status"
@@ -4302,15 +4367,25 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "aruba.psu.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.2.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "7eb98047105a4bc1a84e4d9230ed9a54",
                 "name": "Aruba PSU ({#SNMPINDEX}) Temperature",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "aruba.psu.temp[{#SNMPINDEX}]",
-                "delay": "30m",
                 "history": "7d",
                 "units": "Celsius",
                 "tags": [
@@ -4335,6 +4410,18 @@
                         "tag": "Trigger Type",
                         "value": "Threshold"
                       }
+                    ]
+                  }
+                ],
+                "master_item": {
+                  "key": "aruba.psu.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.4.{#SNMPINDEX}",
+                      "0"
                     ]
                   }
                 ]
@@ -4368,6 +4455,22 @@
                     "value": "Temperature",
                     "discover": "NO_DISCOVER"
                   }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "aruba.psu.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#STATUS}",
+                  ".1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.2",
+                  "0",
+                  "{#TEMP}",
+                  ".1.3.6.1.4.1.11.2.14.11.5.1.55.1.1.1.4",
+                  "0"
                 ]
               }
             ]
@@ -5197,10 +5300,8 @@
           {
             "uuid": "c6d1b1f21d1b4c77a0e97a9db4d210de",
             "name": "Entity Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#NAME}, .1.3.6.1.2.1.47.1.1.1.1.7, {#MODEL}, .1.3.6.1.2.1.47.1.1.1.1.13, {#SERIAL}, .1.3.6.1.2.1.47.1.1.1.1.11, {#CLASS}, .1.3.6.1.2.1.47.1.1.1.1.5, {#SENSORTYPE}, .1.3.6.1.2.1.99.1.1.1.1, {#SENSORVALUE}, .1.3.6.1.2.1.99.1.1.1.4, {#ALARM}, .1.3.6.1.2.1.131.1.1.1.5]",
+            "type": "DEPENDENT",
             "key": "entity.discovery",
-            "delay": "1h",
             "filter": {
               "evaltype": "OR",
               "conditions": [
@@ -5221,8 +5322,7 @@
               {
                 "uuid": "bdd96b4040ef4985abc5c82e9738a33a",
                 "name": "Entity ({#NAME}) Alarm",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.131.1.1.1.5.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "entity.alarm[{#SNMPINDEX}]",
                 "history": "7d",
                 "valuemap": {
@@ -5253,15 +5353,25 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "entity.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.131.1.1.1.5.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "2dcd7f640d80439b97e9b0c367465d77",
                 "name": "Entity ({#NAME}) Class",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.47.1.1.1.1.5.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "entity.class[{#SNMPINDEX}]",
-                "delay": "12h",
                 "history": "7d",
                 "valuemap": {
                   "name": "Class"
@@ -5275,18 +5385,35 @@
                     "tag": "Item Type",
                     "value": "Class"
                   }
+                ],
+                "master_item": {
+                  "key": "entity.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.47.1.1.1.1.5.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "48fbdf1f81504698b8a40c6ae64aa453",
                 "name": "Entity ({#NAME}) Description",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.47.1.1.1.1.2.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "entity.desc[{#SNMPINDEX}]",
-                "delay": "12h",
                 "history": "365d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.47.1.1.1.1.2.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -5303,18 +5430,26 @@
                     "tag": "Item Type",
                     "value": "Description"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "entity.discovery.walk"
+                }
               },
               {
                 "uuid": "8ce3cfa23d134747945c774e0ad6e8f8",
                 "name": "Entity ({#NAME}) Model",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.47.1.1.1.1.13.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "entity.model[{#SNMPINDEX}]",
-                "delay": "12h",
                 "history": "365d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.47.1.1.1.1.13.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -5331,15 +5466,16 @@
                     "tag": "Item Type",
                     "value": "Model"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "entity.discovery.walk"
+                }
               },
               {
                 "uuid": "f8806d92cf224591bff4b3ed9027e35d",
                 "name": "Entity ({#NAME}) Sensor Type",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.99.1.1.1.1.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "entity.sensor.type[{#SNMPINDEX}]",
-                "delay": "12h",
                 "history": "7d",
                 "valuemap": {
                   "name": "Sensor Type"
@@ -5353,13 +5489,24 @@
                     "tag": "Item Type",
                     "value": "Type"
                   }
+                ],
+                "master_item": {
+                  "key": "entity.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.99.1.1.1.1.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "af38085e9c464cbb94a5fbf7629aa576",
                 "name": "Entity ({#NAME}) Sensor Value",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.99.1.1.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "entity.sensor.value[{#SNMPINDEX}]",
                 "history": "7d",
                 "tags": [
@@ -5371,18 +5518,35 @@
                     "tag": "Item Type",
                     "value": "Value"
                   }
+                ],
+                "master_item": {
+                  "key": "entity.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.99.1.1.1.4.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "b362e9cc210a448f839040e71db6dd96",
                 "name": "Entity ({#NAME}) Serial",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.47.1.1.1.1.11.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "entity.serial[{#SNMPINDEX}]",
-                "delay": "12h",
                 "history": "365d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.47.1.1.1.1.11.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -5399,7 +5563,10 @@
                     "tag": "Item Type",
                     "value": "Serial"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "entity.discovery.walk"
+                }
               }
             ],
             "graph_prototypes": [
@@ -5419,6 +5586,32 @@
               }
             ],
             "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#NAME}",
+                  ".1.3.6.1.2.1.47.1.1.1.1.7",
+                  "0",
+                  "{#MODEL}",
+                  ".1.3.6.1.2.1.47.1.1.1.1.13",
+                  "0",
+                  "{#SERIAL}",
+                  ".1.3.6.1.2.1.47.1.1.1.1.11",
+                  "0",
+                  "{#CLASS}",
+                  ".1.3.6.1.2.1.47.1.1.1.1.5",
+                  "0",
+                  "{#SENSORTYPE}",
+                  ".1.3.6.1.2.1.99.1.1.1.1",
+                  "0",
+                  "{#SENSORVALUE}",
+                  ".1.3.6.1.2.1.99.1.1.1.4",
+                  "0",
+                  "{#ALARM}",
+                  ".1.3.6.1.2.1.131.1.1.1.5",
+                  "0"
+                ]
+              },
               {
                 "type": "JAVASCRIPT",
                 "parameters": [
@@ -5594,7 +5787,10 @@
                   }
                 ]
               }
-            ]
+            ],
+            "master_item": {
+              "key": "entity.discovery.walk"
+            }
           }
         ],
         "tags": [
@@ -5773,7 +5969,18 @@
         "vendor": {
           "name": "below average",
           "version": "2026.10.18.08"
-        }
+        },
+        "items": [
+          {
+            "uuid": "d5e5832b6479560d922299974d67ce2e",
+            "name": "Entity Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.2.1.47.1.1.1.1.7,.1.3.6.1.2.1.47.1.1.1.1.13,.1.3.6.1.2.1.47.1.1.1.1.11,.1.3.6.1.2.1.47.1.1.1.1.5,.1.3.6.1.2.1.99.1.1.1.1,.1.3.6.1.2.1.99.1.1.1.4,.1.3.6.1.2.1.131.1.1.1.5,.1.3.6.1.2.1.47.1.1.1.1.2]",
+            "key": "entity.discovery.walk",
+            "delay": "60s",
+            "value_type": "TEXT"
+          }
+        ]
       },
       {
         "uuid": "0ed25cacfaad433dbf26caee5e9849a0",
@@ -7119,29 +7326,77 @@
                 ]
               }
             ]
+          },
+          {
+            "uuid": "02dfed6f999f5a0e980970e48788b9a5",
+            "name": "Drive Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.1,.1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.3,.1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.6,.1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.7,.1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.11,.1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.4,.1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.35]",
+            "key": "snmp.idrac.drive.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "0f2bb18130205d91b7183115808d562f",
+            "name": "Fan Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.674.10892.5.4.700.12.1.2,.1.3.6.1.4.1.674.10892.5.4.700.12.1.6,.1.3.6.1.4.1.674.10892.5.4.700.12.1.5]",
+            "key": "snmp.idrac.fan.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "8364317a8a4257e3b3d69188897101b4",
+            "name": "Memory Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.674.10892.5.4.1100.50.1.8,.1.3.6.1.4.1.674.10892.5.4.1100.50.1.14,.1.3.6.1.4.1.674.10892.5.4.1100.50.1.5]",
+            "key": "snmp.idrac.memory.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "055678ab60cd5cc88bf3cabe8931907e",
+            "name": "Power Supply Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.674.10892.5.4.600.12.1.2,.1.3.6.1.4.1.674.10892.5.4.600.12.1.5,.1.3.6.1.4.1.674.10892.5.4.600.12.1.16]",
+            "key": "snmp.idrac.psu.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "49664060d0b75d03841b1a4fec86881c",
+            "name": "Temperature Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.674.10892.5.4.700.20.1.8,.1.3.6.1.4.1.674.10892.5.4.700.20.1.6,.1.3.6.1.4.1.674.10892.5.4.700.20.1.5]",
+            "key": "snmp.idrac.temp.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
           }
         ],
         "discovery_rules": [
           {
             "uuid": "42d18f824b4a41929333629f1f45d0e6",
             "name": "Drive Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#DISK}, .1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.1]",
+            "type": "DEPENDENT",
             "key": "snmp.idrac.drive.discovery",
-            "delay": "6h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "fa2afc17242e459ea4a5f788a3b0beb6",
                 "name": "Drive ({#DISK}) Make",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.3.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.drive.make[{#DISK}]",
-                "delay": "6h",
                 "history": "90d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.3.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -7158,18 +7413,26 @@
                     "tag": "Item Type",
                     "value": "Make"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "5fed734179be429baab0bd253fcca232",
                 "name": "Drive ({#DISK}) Model",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.drive.model[{#DISK}]",
-                "delay": "6h",
                 "history": "90d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -7186,18 +7449,26 @@
                     "tag": "Item Type",
                     "value": "Model"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "19dd14130fde4e189e6bdcdf0dbd72df",
                 "name": "Drive ({#DISK}) Serial",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.7.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.drive.serial[{#DISK}]",
-                "delay": "6h",
                 "history": "90d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.7.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -7214,18 +7485,26 @@
                     "tag": "Item Type",
                     "value": "Serial"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "b7162973d9aa42a7b118abeb144b58ae",
                 "name": "Drive ({#DISK}) Size",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.11.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.drive.size[{#DISK}]",
-                "delay": "6h",
                 "history": "30d",
                 "units": "B",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.11.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "MULTIPLIER",
                     "parameters": [
@@ -7242,15 +7521,16 @@
                     "tag": "Item Type",
                     "value": "Size"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "39c74ddcf558450590be63665674d40b",
                 "name": "Drive ({#DISK}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.drive.state[{#DISK}]",
-                "delay": "5m",
                 "history": "30d",
                 "valuemap": {
                   "name": "Drive Status"
@@ -7279,15 +7559,25 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.drive.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.4.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "4441802ef1f944a5b898af0ec09b42d1",
                 "name": "Drive ({#DISK}) Type",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.35.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.drive.type[{#DISK}]",
-                "delay": "6h",
                 "history": "30d",
                 "valuemap": {
                   "name": "Drive Type"
@@ -7301,6 +7591,31 @@
                     "tag": "Item Type",
                     "value": "Type"
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.drive.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.35.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.idrac.drive.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#DISK}",
+                  ".1.3.6.1.4.1.674.10892.5.5.1.20.130.4.1.1",
+                  "0"
                 ]
               }
             ]
@@ -7308,20 +7623,16 @@
           {
             "uuid": "ec4335a8bc7f46019fb5760475b77ed6",
             "name": "Fan Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#FAN}, .1.3.6.1.4.1.674.10892.5.4.700.12.1.2]",
+            "type": "DEPENDENT",
             "key": "snmp.idrac.fan.discovery",
-            "delay": "6h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "2954d6333acf4db0986fa5f537fa49d1",
                 "name": "Fan ({#FAN}) RPM",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.700.12.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.fan.rpm[{#FAN}]",
-                "delay": "5m",
                 "history": "30d",
                 "units": "RPM",
                 "tags": [
@@ -7333,15 +7644,25 @@
                     "tag": "Item Type",
                     "value": "RPM"
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.fan.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.700.12.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "1c602031725b413b8083c21630d3b228",
                 "name": "Fan ({#FAN}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.700.12.1.5.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.fan.status[{#FAN}]",
-                "delay": "5m",
                 "history": "30d",
                 "valuemap": {
                   "name": "Object Status"
@@ -7370,6 +7691,31 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.fan.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.700.12.1.5.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.idrac.fan.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#FAN}",
+                  ".1.3.6.1.4.1.674.10892.5.4.700.12.1.2",
+                  "0"
                 ]
               }
             ]
@@ -7377,23 +7723,26 @@
           {
             "uuid": "1a56ee105c1447a5aa91c7dc3c6d8fdb",
             "name": "Memory Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#LOCATION}, .1.3.6.1.4.1.674.10892.5.4.1100.50.1.8]",
+            "type": "DEPENDENT",
             "key": "snmp.idrac.memory.discovery",
-            "delay": "6h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "ec41f97fb2574579a461d7c1b141d663",
                 "name": "Memory ({#LOCATION}) Size",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.1100.50.1.14.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.memory.size[{#LOCATION}]",
-                "delay": "6h",
                 "history": "30d",
                 "units": "B",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.1100.50.1.14.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "MULTIPLIER",
                     "parameters": [
@@ -7410,15 +7759,16 @@
                     "tag": "Memory",
                     "value": "{#LOCATION}"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.memory.discovery.walk"
+                }
               },
               {
                 "uuid": "a595bcdab1e7464db8e98fb1deb32e42",
                 "name": "Memory ({#LOCATION}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.1100.50.1.5.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.memory.status[{#LOCATION}]",
-                "delay": "5m",
                 "history": "30d",
                 "valuemap": {
                   "name": "Object Status"
@@ -7432,6 +7782,31 @@
                     "tag": "Memory",
                     "value": "{#LOCATION}"
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.memory.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.1100.50.1.5.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.idrac.memory.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#LOCATION}",
+                  ".1.3.6.1.4.1.674.10892.5.4.1100.50.1.8",
+                  "0"
                 ]
               }
             ]
@@ -7439,20 +7814,16 @@
           {
             "uuid": "5a1c95dbdadf4b9cb23a70422f770c02",
             "name": "Power Supply Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#SLOT}, .1.3.6.1.4.1.674.10892.5.4.600.12.1.2]",
+            "type": "DEPENDENT",
             "key": "snmp.idrac.psu.discovery",
-            "delay": "6h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "6b518d142f6749ba9f1d978d175085ab",
                 "name": "Power Supply ({#SLOT}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.600.12.1.5.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.psu.status[{#SLOT}]",
-                "delay": "5m",
                 "history": "30d",
                 "valuemap": {
                   "name": "Object Status"
@@ -7481,15 +7852,25 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.psu.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.600.12.1.5.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "ba4d71e1cf524a06927a3a7258d5c73c",
                 "name": "Power Supply ({#SLOT}) Input Volts",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.600.12.1.16.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.psu.volts[{#SLOT}]",
-                "delay": "5m",
                 "history": "30d",
                 "tags": [
                   {
@@ -7500,6 +7881,31 @@
                     "tag": "Power Supply",
                     "value": "{#SLOT}"
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.psu.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.600.12.1.16.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.idrac.psu.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#SLOT}",
+                  ".1.3.6.1.4.1.674.10892.5.4.600.12.1.2",
+                  "0"
                 ]
               }
             ]
@@ -7507,23 +7913,26 @@
           {
             "uuid": "e3f42b9ea61e4a1dbd7177e91d693fab",
             "name": "Temperature Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#LOCATION}, .1.3.6.1.4.1.674.10892.5.4.700.20.1.8]",
+            "type": "DEPENDENT",
             "key": "snmp.idrac.temp.discovery",
-            "delay": "6h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "4defb8c45dc6400aa3f1371f7998c915",
                 "name": "Temperature ({#LOCATION}) Celsius",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.700.20.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.temp.celsius[{#LOCATION}]",
-                "delay": "5m",
                 "history": "30d",
                 "units": "C",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.700.20.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "MULTIPLIER",
                     "parameters": [
@@ -7540,15 +7949,16 @@
                     "tag": "Temperature",
                     "value": "{#LOCATION}"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.temp.discovery.walk"
+                }
               },
               {
                 "uuid": "59fce9c9227640a8894473dab7f6d019",
                 "name": "Temperature ({#LOCATION}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.674.10892.5.4.700.20.1.5.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.idrac.temp.status[{#LOCATION}]",
-                "delay": "5m",
                 "history": "30d",
                 "valuemap": {
                   "name": "Object Status"
@@ -7577,6 +7987,31 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.idrac.temp.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.674.10892.5.4.700.20.1.5.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.idrac.temp.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#LOCATION}",
+                  ".1.3.6.1.4.1.674.10892.5.4.700.20.1.8",
+                  "0"
                 ]
               }
             ]
@@ -7985,29 +8420,77 @@
                 "value": "Serial"
               }
             ]
+          },
+          {
+            "uuid": "c72186f89f1e54c5bfc5623513df391d",
+            "name": "Drive Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.232.3.2.5.1.1.5,.1.3.6.1.4.1.232.3.2.5.1.1.3,.1.3.6.1.4.1.232.3.2.5.1.1.51,.1.3.6.1.4.1.232.3.2.5.1.1.45,.1.3.6.1.4.1.232.3.2.5.1.1.6,.1.3.6.1.4.1.232.3.2.5.1.1.70,.1.3.6.1.4.1.232.3.2.5.1.1.69]",
+            "key": "ilo.drive.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "f1495c724e225259b2de16356f682742",
+            "name": "Fan Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.232.6.2.6.7.1.2,.1.3.6.1.4.1.232.6.2.6.7.1.4,.1.3.6.1.4.1.232.6.2.6.7.1.9]",
+            "key": "ilo.fan.discovery.walk",
+            "delay": "900s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "97aa759f30f654beaaa2bda7bc758532",
+            "name": "Memory Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.232.6.2.14.13.1.13,.1.3.6.1.4.1.232.6.2.14.13.1.19]",
+            "key": "ilo.memory.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "d52b7a92683a5a51b7458ed235cfb203",
+            "name": "Power Supply Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.232.6.2.9.3.1.2,.1.3.6.1.4.1.232.6.2.9.3.1.4,.1.3.6.1.4.1.232.6.2.9.3.1.6,.1.3.6.1.4.1.232.6.2.9.3.1.7]",
+            "key": "ilo.psu.discovery.walk",
+            "delay": "900s",
+            "value_type": "TEXT"
+          },
+          {
+            "uuid": "eb2f0703a1515837a6490e99c2f7fbca",
+            "name": "Temperature Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.232.6.2.6.8.1.3,.1.3.6.1.4.1.232.6.2.6.8.1.4,.1.3.6.1.4.1.232.6.2.6.8.1.6]",
+            "key": "ilo.temp.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
           }
         ],
         "discovery_rules": [
           {
             "uuid": "8082351a93ad426c85a987c28b766b87",
             "name": "Drive Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#BAY}, .1.3.6.1.4.1.232.3.2.5.1.1.5]",
+            "type": "DEPENDENT",
             "key": "ilo.drive.discovery",
-            "delay": "1h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "f99a9648f1ef4aabb258ff46d06dad80",
                 "name": "Drive ({#BAY}) Model",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.3.2.5.1.1.3.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.drive.model[{#BAY}]",
-                "delay": "6h",
                 "history": "90d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.3.2.5.1.1.3.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -8024,18 +8507,26 @@
                     "tag": "Item Type",
                     "value": "Model"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "ilo.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "6d48ed1d609d474ea8edc0a89e103de7",
                 "name": "Drive ({#BAY}) Serial",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.3.2.5.1.1.51.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.drive.serial[{#BAY}]",
-                "delay": "6h",
                 "history": "90d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.3.2.5.1.1.51.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -8052,18 +8543,26 @@
                     "tag": "Item Type",
                     "value": "Serial"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "ilo.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "66924d8968f548de839cfd1867b0d4eb",
                 "name": "Drive ({#BAY}) Size",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.3.2.5.1.1.45.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.drive.size[{#BAY}]",
-                "delay": "6h",
                 "history": "30d",
                 "units": "B",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.3.2.5.1.1.45.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "MULTIPLIER",
                     "parameters": [
@@ -8080,15 +8579,16 @@
                     "tag": "Item Type",
                     "value": "Size"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "ilo.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "426d44830dd843bbaca34b43b0ab60c3",
                 "name": "Drive ({#BAY}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.3.2.5.1.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.drive.status[{#BAY}]",
-                "delay": "5m",
                 "history": "30d",
                 "valuemap": {
                   "name": "Drive Status"
@@ -8118,18 +8618,35 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "ilo.drive.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.3.2.5.1.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "8541b50c6cbb46fbbc118e39eb186c73",
                 "name": "Drive ({#BAY}) Temperature",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.3.2.5.1.1.70.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.drive.temp[{#BAY}]",
-                "delay": "5m",
                 "history": "30d",
                 "units": "C",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.3.2.5.1.1.70.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "IN_RANGE",
                     "parameters": [
@@ -8147,20 +8664,28 @@
                     "tag": "Item Type",
                     "value": "Temperature"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "ilo.drive.discovery.walk"
+                }
               },
               {
                 "uuid": "c56c65a63b234a578da62b14b334940d",
                 "name": "Drive ({#BAY}) Type",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.3.2.5.1.1.69.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.drive.type[{#BAY}]",
-                "delay": "6h",
                 "history": "30d",
                 "valuemap": {
                   "name": "Drive Type"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.3.2.5.1.1.69.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -8177,6 +8702,22 @@
                     "tag": "Item Type",
                     "value": "Type"
                   }
+                ],
+                "master_item": {
+                  "key": "ilo.drive.discovery.walk"
+                }
+              }
+            ],
+            "master_item": {
+              "key": "ilo.drive.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#BAY}",
+                  ".1.3.6.1.4.1.232.3.2.5.1.1.5",
+                  "0"
                 ]
               }
             ]
@@ -8184,10 +8725,8 @@
           {
             "uuid": "259907ba7ffb434db9ab561e915ef699",
             "name": "Fan Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#INDEX}, .1.3.6.1.4.1.232.6.2.6.7.1.2, {#PRESENT}, .1.3.6.1.4.1.232.6.2.6.7.1.4]",
+            "type": "DEPENDENT",
             "key": "ilo.fan.discovery",
-            "delay": "1h",
             "filter": {
               "conditions": [
                 {
@@ -8202,16 +8741,21 @@
               {
                 "uuid": "cb685095094047d09132ff16f3cdc909",
                 "name": "Fan ({#INDEX}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.6.2.6.7.1.9.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.fan.status[{#SNMPINDEX}]",
-                "delay": "15m",
                 "history": "7d",
                 "trends": "90d",
                 "valuemap": {
                   "name": "Condition"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.6.2.6.7.1.9.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -8243,6 +8787,25 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "ilo.fan.discovery.walk"
+                }
+              }
+            ],
+            "master_item": {
+              "key": "ilo.fan.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#INDEX}",
+                  ".1.3.6.1.4.1.232.6.2.6.7.1.2",
+                  "0",
+                  "{#PRESENT}",
+                  ".1.3.6.1.4.1.232.6.2.6.7.1.4",
+                  "0"
                 ]
               }
             ]
@@ -8250,10 +8813,8 @@
           {
             "uuid": "0e2ce50fc37a42339ecce8ff57b64aff",
             "name": "Memory Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#LOCATION}, .1.3.6.1.4.1.232.6.2.14.13.1.13, {#STATUS}, .1.3.6.1.4.1.232.6.2.14.13.1.19]",
+            "type": "DEPENDENT",
             "key": "ilo.memory.discovery",
-            "delay": "1h",
             "filter": {
               "conditions": [
                 {
@@ -8269,16 +8830,21 @@
               {
                 "uuid": "dbd6d96ebc9c41c38327508e10ad42b2",
                 "name": "Memory Module ({#LOCATION}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.6.2.14.13.1.19.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.memory.status[{#SNMPINDEX}]",
-                "delay": "5m",
                 "history": "7d",
                 "trends": "90d",
                 "valuemap": {
                   "name": "Memory Status"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.6.2.14.13.1.19.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -8310,6 +8876,25 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "ilo.memory.discovery.walk"
+                }
+              }
+            ],
+            "master_item": {
+              "key": "ilo.memory.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#LOCATION}",
+                  ".1.3.6.1.4.1.232.6.2.14.13.1.13",
+                  "0",
+                  "{#STATUS}",
+                  ".1.3.6.1.4.1.232.6.2.14.13.1.19",
+                  "0"
                 ]
               }
             ]
@@ -8317,26 +8902,29 @@
           {
             "uuid": "1ef1a17f77aa4016b9d4141fd9ac27e4",
             "name": "Power Supply Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#BAY}, .1.3.6.1.4.1.232.6.2.9.3.1.2]",
+            "type": "DEPENDENT",
             "key": "ilo.psu.discovery",
-            "delay": "1h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "55c324a536154fa8ada8ad8b17029a04",
                 "name": "Power Supply ({#BAY}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.6.2.9.3.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.psu.status[{#SNMPINDEX}]",
-                "delay": "15m",
                 "history": "7d",
                 "trends": "90d",
                 "valuemap": {
                   "name": "Condition"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.6.2.9.3.1.4.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -8368,15 +8956,16 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "ilo.psu.discovery.walk"
+                }
               },
               {
                 "uuid": "86b7a6491c684353b2a1b868bc25ea3d",
                 "name": "Power Supply ({#BAY}) Input Volts",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.6.2.9.3.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.psu.volts[{#SNMPINDEX}]",
-                "delay": "15m",
                 "history": "7d",
                 "units": "V",
                 "tags": [
@@ -8388,15 +8977,25 @@
                     "tag": "Power Supply",
                     "value": "{#BAY}"
                   }
+                ],
+                "master_item": {
+                  "key": "ilo.psu.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.6.2.9.3.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "0e71a00b711145c4b12e1d5a8d380ff1",
                 "name": "Power Supply ({#BAY}) Output Watts",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.6.2.9.3.1.7.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.psu.watts[{#SNMPINDEX}]",
-                "delay": "15m",
                 "history": "7d",
                 "units": "W",
                 "tags": [
@@ -8407,6 +9006,18 @@
                   {
                     "tag": "Power Supply",
                     "value": "{#BAY}"
+                  }
+                ],
+                "master_item": {
+                  "key": "ilo.psu.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.6.2.9.3.1.7.{#SNMPINDEX}",
+                      "0"
+                    ]
                   }
                 ]
               }
@@ -8435,25 +9046,34 @@
                   }
                 ]
               }
+            ],
+            "master_item": {
+              "key": "ilo.psu.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#BAY}",
+                  ".1.3.6.1.4.1.232.6.2.9.3.1.2",
+                  "0"
+                ]
+              }
             ]
           },
           {
             "uuid": "a397d83fcc6d4190b8f9bb3d2eb9d414",
             "name": "Temperature Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#LOCALE}, .1.3.6.1.4.1.232.6.2.6.8.1.3]",
+            "type": "DEPENDENT",
             "key": "ilo.temp.discovery",
-            "delay": "1h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "d8f0505960564bf191f0518f4b9602e6",
                 "name": "Temperature ({#LOCALE}) Celsius",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.6.2.6.8.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.temp.celsius[{#SNMPINDEX}]",
-                "delay": "5m",
                 "history": "7d",
                 "units": "C",
                 "tags": [
@@ -8465,21 +9085,38 @@
                     "tag": "Temperature",
                     "value": "{#LOCALE}"
                   }
+                ],
+                "master_item": {
+                  "key": "ilo.temp.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.6.2.6.8.1.4.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "892880b41bc7497e889d3a9901f36947",
                 "name": "Temperature ({#LOCALE}) Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.232.6.2.6.8.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ilo.temp.status[{#SNMPINDEX}]",
-                "delay": "15m",
                 "history": "7d",
                 "trends": "90d",
                 "valuemap": {
                   "name": "Condition"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.232.6.2.6.8.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -8511,10 +9148,21 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "ilo.temp.discovery.walk"
+                }
               }
             ],
             "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#LOCALE}",
+                  ".1.3.6.1.4.1.232.6.2.6.8.1.3",
+                  "0"
+                ]
+              },
               {
                 "type": "STR_REPLACE",
                 "parameters": [
@@ -8606,7 +9254,10 @@
                   "\"Bridge Card\""
                 ]
               }
-            ]
+            ],
+            "master_item": {
+              "key": "ilo.temp.discovery.walk"
+            }
           }
         ],
         "tags": [
@@ -9912,10 +10563,8 @@
           {
             "uuid": "42af4ec9d263413a81306b4b6c2bfcef",
             "name": "Interfaces Loop Protect Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#ENABLED}, .1.3.6.1.4.1.11.2.14.11.5.1.12.1.5.2.1.1.1, {#NAME}, .1.3.6.1.2.1.31.1.1.1.1, {#ALIAS}, .1.3.6.1.2.1.31.1.1.1.18]",
+            "type": "DEPENDENT",
             "key": "snmp.interfaces.loopprotect.discovery",
-            "delay": "1h",
             "filter": {
               "evaltype": "AND",
               "conditions": [
@@ -9950,8 +10599,7 @@
               {
                 "uuid": "6f074bb7eaf6440b9f60faae0eba55cb",
                 "name": "Interface ({#NAME}: {#ALIAS}) Loop Detection Count",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.11.2.14.11.5.1.12.1.5.2.1.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.interfaces.aruba.loopdetected.status[{#NAME}]",
                 "history": "7d",
                 "valuemap": {
@@ -9982,6 +10630,37 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.interfaces.loopprotect.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.11.2.14.11.5.1.12.1.5.2.1.1.4.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.interfaces.loopprotect.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#ENABLED}",
+                  ".1.3.6.1.4.1.11.2.14.11.5.1.12.1.5.2.1.1.1",
+                  "0",
+                  "{#NAME}",
+                  ".1.3.6.1.2.1.31.1.1.1.1",
+                  "0",
+                  "{#ALIAS}",
+                  ".1.3.6.1.2.1.31.1.1.1.18",
+                  "0"
                 ]
               }
             ]
@@ -10017,7 +10696,18 @@
         "vendor": {
           "name": "below average",
           "version": "2026.10.18.08"
-        }
+        },
+        "items": [
+          {
+            "uuid": "8c4f2befa2f15406950d6a59b4a40d57",
+            "name": "Interfaces Loop Protect Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.11.2.14.11.5.1.12.1.5.2.1.1.1,.1.3.6.1.2.1.31.1.1.1.1,.1.3.6.1.2.1.31.1.1.1.18,.1.3.6.1.4.1.11.2.14.11.5.1.12.1.5.2.1.1.4]",
+            "key": "snmp.interfaces.loopprotect.discovery.walk",
+            "delay": "60s",
+            "value_type": "TEXT"
+          }
+        ]
       },
       {
         "uuid": "e610e67b64ae4a89b9838318c002d244",
@@ -10558,10 +11248,8 @@
           {
             "uuid": "fc9a676e681547f7976992861096cbee",
             "name": "Interfaces POE Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#POEENAB}, .1.3.6.1.2.1.105.1.1.1.3, {#IFINDEX}, .1.3.6.1.2.1.17.1.4.1.2, {#NAME}, .1.3.6.1.2.1.31.1.1.1.1, {#ALIAS}, .1.3.6.1.2.1.31.1.1.1.18, {#ASTATUS}, .1.3.6.1.2.1.2.2.1.7]",
+            "type": "DEPENDENT",
             "key": "snmp.interfaces.poe.discovery",
-            "delay": "1h",
             "filter": {
               "conditions": [
                 {
@@ -10587,10 +11275,8 @@
               {
                 "uuid": "608070fdd95b40d5b1d12d99608cfe02",
                 "name": "Interface ({#NAME}: {#ALIAS}) POE Admin Status",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.105.1.1.1.3.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.interfaces.poe.astatus[{#NAME}]",
-                "delay": "30m",
                 "history": "7d",
                 "valuemap": {
                   "name": "POE Admin"
@@ -10604,13 +11290,24 @@
                     "tag": "Item Type",
                     "value": "Status"
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.interfaces.poe.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.105.1.1.1.3.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "617cdf1c471444099069446bb97565b5",
                 "name": "Interface ({#NAME}: {#ALIAS}) POE Detection",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.105.1.1.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.interfaces.poe.dstatus[{#NAME}]",
                 "history": "7d",
                 "valuemap": {
@@ -10640,17 +11337,52 @@
                       }
                     ]
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.interfaces.poe.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.105.1.1.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               }
             ],
             "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#POEENAB}",
+                  ".1.3.6.1.2.1.105.1.1.1.3",
+                  "0",
+                  "{#IFINDEX}",
+                  ".1.3.6.1.2.1.17.1.4.1.2",
+                  "0",
+                  "{#NAME}",
+                  ".1.3.6.1.2.1.31.1.1.1.1",
+                  "0",
+                  "{#ALIAS}",
+                  ".1.3.6.1.2.1.31.1.1.1.18",
+                  "0",
+                  "{#ASTATUS}",
+                  ".1.3.6.1.2.1.2.2.1.7",
+                  "0"
+                ]
+              },
               {
                 "type": "JAVASCRIPT",
                 "parameters": [
                   "var newData = [];\nvar data = JSON.parse(value);\ndata.forEach(function(item1) {\n    if(item1['{#SNMPINDEX}'].includes('.')) {\n        data.forEach(function(item2) {\n            if(item1['{#SNMPINDEX}'].split('.')[1] == item2['{#SNMPINDEX}']) {\n                item2['{#SNMPINDEX}'] = item1['{#SNMPINDEX}'];\n                newData.push(item2);\n            }\n        });\n    }\n});\nreturn JSON.stringify(newData);"
                 ]
               }
-            ]
+            ],
+            "master_item": {
+              "key": "snmp.interfaces.poe.discovery.walk"
+            }
           }
         ],
         "tags": [
@@ -10713,7 +11445,18 @@
         "vendor": {
           "name": "below average",
           "version": "2026.10.18.08"
-        }
+        },
+        "items": [
+          {
+            "uuid": "ec64c8e4d8f85dd48172d8ff4640042f",
+            "name": "Interfaces POE Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.2.1.105.1.1.1.3,.1.3.6.1.2.1.17.1.4.1.2,.1.3.6.1.2.1.31.1.1.1.1,.1.3.6.1.2.1.31.1.1.1.18,.1.3.6.1.2.1.2.2.1.7,.1.3.6.1.2.1.105.1.1.1.6]",
+            "key": "snmp.interfaces.poe.discovery.walk",
+            "delay": "60s",
+            "value_type": "TEXT"
+          }
+        ]
       },
       {
         "uuid": "a882acc6990047b492315f6d10e851ee",
@@ -10728,10 +11471,8 @@
           {
             "uuid": "9b3f3fcece214eea9a16084fa0039e13",
             "name": "Interfaces VLAN Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#VLAN}, .1.3.6.1.2.1.17.7.1.4.5.1.1, {#NAME}, .1.3.6.1.2.1.31.1.1.1.1, {#ALIAS}, .1.3.6.1.2.1.31.1.1.1.18, {#ASTATUS}, .1.3.6.1.2.1.2.2.1.7]",
+            "type": "DEPENDENT",
             "key": "snmp.interfaces.vlan.discovery",
-            "delay": "1h",
             "filter": {
               "conditions": [
                 {
@@ -10761,10 +11502,8 @@
               {
                 "uuid": "dec676c9f63b4fe4804f11bc396bf9d5",
                 "name": "Interface ({#NAME}: {#ALIAS}) VLAN PVID",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.2.1.17.7.1.4.5.1.1.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "snmp.interfaces.vlan.pvid[{#NAME}]",
-                "delay": "1h",
                 "history": "7d",
                 "tags": [
                   {
@@ -10775,6 +11514,40 @@
                     "tag": "Item Type",
                     "value": "PVID"
                   }
+                ],
+                "master_item": {
+                  "key": "snmp.interfaces.vlan.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.2.1.17.7.1.4.5.1.1.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "snmp.interfaces.vlan.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#VLAN}",
+                  ".1.3.6.1.2.1.17.7.1.4.5.1.1",
+                  "0",
+                  "{#NAME}",
+                  ".1.3.6.1.2.1.31.1.1.1.1",
+                  "0",
+                  "{#ALIAS}",
+                  ".1.3.6.1.2.1.31.1.1.1.18",
+                  "0",
+                  "{#ASTATUS}",
+                  ".1.3.6.1.2.1.2.2.1.7",
+                  "0"
                 ]
               }
             ]
@@ -10794,7 +11567,18 @@
         "vendor": {
           "name": "below average",
           "version": "2026.10.18.08"
-        }
+        },
+        "items": [
+          {
+            "uuid": "a8c30299ca235addb07599fae6e22ead",
+            "name": "Interfaces VLAN Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.2.1.17.7.1.4.5.1.1,.1.3.6.1.2.1.31.1.1.1.1,.1.3.6.1.2.1.31.1.1.1.18,.1.3.6.1.2.1.2.2.1.7]",
+            "key": "snmp.interfaces.vlan.discovery.walk",
+            "delay": "3600s",
+            "value_type": "TEXT"
+          }
+        ]
       },
       {
         "uuid": "e062d321550c42d9bdce4b4c23a365e3",
@@ -11255,26 +12039,31 @@
                 ]
               }
             ]
+          },
+          {
+            "uuid": "382aa31fa6585155a65007e6963fa630",
+            "name": "ROS Gauge Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.14988.1.1.3.100.1.2,.1.3.6.1.4.1.14988.1.1.3.100.1.4,.1.3.6.1.4.1.14988.1.1.3.100.1.3]",
+            "key": "ros.gauge.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
           }
         ],
         "discovery_rules": [
           {
             "uuid": "a218d20f379642fd83b0472df43663e8",
             "name": "ROS Gauge Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#NAME}, .1.3.6.1.4.1.14988.1.1.3.100.1.2, {#UNIT}, .1.3.6.1.4.1.14988.1.1.3.100.1.4]",
+            "type": "DEPENDENT",
             "key": "ros.gauge.discovery",
-            "delay": "1h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "efd1a5d94ceb4b098f839bb24c403889",
                 "name": "Gauge ({#NAME}) {#UNIT}",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.14988.1.1.3.100.1.3.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "ros.gauge.value[{#SNMPINDEX}]",
-                "delay": "5m",
                 "history": "7d",
                 "value_type": "FLOAT",
                 "units": "{#UNIT}",
@@ -11282,6 +12071,13 @@
                   "name": "Status"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.14988.1.1.3.100.1.3.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "JAVASCRIPT",
                     "parameters": [
@@ -11313,7 +12109,10 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "ros.gauge.discovery.walk"
+                }
               }
             ],
             "graph_prototypes": [
@@ -11334,6 +12133,17 @@
               }
             ],
             "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#NAME}",
+                  ".1.3.6.1.4.1.14988.1.1.3.100.1.2",
+                  "0",
+                  "{#UNIT}",
+                  ".1.3.6.1.4.1.14988.1.1.3.100.1.4",
+                  "0"
+                ]
+              },
               {
                 "type": "JAVASCRIPT",
                 "parameters": [
@@ -11378,7 +12188,10 @@
                   }
                 ]
               }
-            ]
+            ],
+            "master_item": {
+              "key": "ros.gauge.discovery.walk"
+            }
           }
         ],
         "tags": [
@@ -12690,26 +13503,31 @@
                 "value": "Count"
               }
             ]
+          },
+          {
+            "uuid": "590a911586395527b96470b101e25d6c",
+            "name": "VM Discovery SNMP walk",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "walk[.1.3.6.1.4.1.6876.2.1.1.2,.1.3.6.1.4.1.6876.2.1.1.9,.1.3.6.1.4.1.6876.2.1.1.4,.1.3.6.1.4.1.6876.2.1.1.8,.1.3.6.1.4.1.6876.2.1.1.5,.1.3.6.1.4.1.6876.2.1.1.6]",
+            "key": "vsphere.vm.discovery.walk",
+            "delay": "300s",
+            "value_type": "TEXT"
           }
         ],
         "discovery_rules": [
           {
             "uuid": "a6fd7567cc30408d9711e1bab1030c56",
             "name": "VM Discovery",
-            "type": "SNMP_AGENT",
-            "snmp_oid": "discovery[{#NAME}, .1.3.6.1.4.1.6876.2.1.1.2]",
+            "type": "DEPENDENT",
             "key": "vsphere.vm.discovery",
-            "delay": "1h",
             "lifetime": "30d",
             "enabled_lifetime_type": "DISABLE_NEVER",
             "item_prototypes": [
               {
                 "uuid": "07a6e276f6cf485b8febeca4d71c9eaa",
                 "name": "VM ({#NAME}) CPUs",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.6876.2.1.1.9.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "vsphere.vm.cpus[{#SNMPINDEX}]",
-                "delay": "1h",
                 "history": "7d",
                 "tags": [
                   {
@@ -12720,18 +13538,35 @@
                     "tag": "VM",
                     "value": "{#NAME}"
                   }
+                ],
+                "master_item": {
+                  "key": "vsphere.vm.discovery.walk"
+                },
+                "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.6876.2.1.1.9.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  }
                 ]
               },
               {
                 "uuid": "3f58ca558b094184ad0c7022480c2287",
                 "name": "VM ({#NAME}) Guest OS",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.6876.2.1.1.4.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "vsphere.vm.guestos[{#SNMPINDEX}]",
-                "delay": "1h",
                 "history": "365d",
                 "value_type": "CHAR",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.6876.2.1.1.4.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -12748,21 +13583,29 @@
                     "tag": "VM",
                     "value": "{#NAME}"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "vsphere.vm.discovery.walk"
+                }
               },
               {
                 "uuid": "bfbddf7840304b6183eda41be9e29098",
                 "name": "VM ({#NAME}) Guest State",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.6876.2.1.1.8.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "vsphere.vm.gueststate[{#SNMPINDEX}]",
-                "delay": "5m",
                 "history": "365d",
                 "value_type": "CHAR",
                 "valuemap": {
                   "name": "Guest State"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.6876.2.1.1.8.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -12779,18 +13622,26 @@
                     "tag": "VM",
                     "value": "{#NAME}"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "vsphere.vm.discovery.walk"
+                }
               },
               {
                 "uuid": "fb84d9e71e484a9f8951ee113847eac0",
                 "name": "VM ({#NAME}) Memory Size",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.6876.2.1.1.5.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "vsphere.vm.memsize[{#SNMPINDEX}]",
-                "delay": "6h",
                 "history": "7d",
                 "units": "B",
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.6876.2.1.1.5.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "MULTIPLIER",
                     "parameters": [
@@ -12807,21 +13658,29 @@
                     "tag": "VM",
                     "value": "{#NAME}"
                   }
-                ]
+                ],
+                "master_item": {
+                  "key": "vsphere.vm.discovery.walk"
+                }
               },
               {
                 "uuid": "bd3e8bd3fd2e4123a7659b62bc4951ed",
                 "name": "VM ({#NAME}) Power State",
-                "type": "SNMP_AGENT",
-                "snmp_oid": ".1.3.6.1.4.1.6876.2.1.1.6.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "vsphere.vm.state[{#SNMPINDEX}]",
-                "delay": "5m",
                 "history": "365d",
                 "value_type": "CHAR",
                 "valuemap": {
                   "name": "Power State"
                 },
                 "preprocessing": [
+                  {
+                    "type": "SNMP_WALK_VALUE",
+                    "parameters": [
+                      ".1.3.6.1.4.1.6876.2.1.1.6.{#SNMPINDEX}",
+                      "0"
+                    ]
+                  },
                   {
                     "type": "DISCARD_UNCHANGED_HEARTBEAT",
                     "parameters": [
@@ -12838,6 +13697,22 @@
                     "tag": "VM",
                     "value": "{#NAME}"
                   }
+                ],
+                "master_item": {
+                  "key": "vsphere.vm.discovery.walk"
+                }
+              }
+            ],
+            "master_item": {
+              "key": "vsphere.vm.discovery.walk"
+            },
+            "preprocessing": [
+              {
+                "type": "SNMP_WALK_TO_JSON",
+                "parameters": [
+                  "{#NAME}",
+                  ".1.3.6.1.4.1.6876.2.1.1.2",
+                  "0"
                 ]
               }
             ]
